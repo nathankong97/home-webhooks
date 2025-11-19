@@ -19,7 +19,7 @@ Only **receive + store**.
 
 - **FastAPI**
 - **uvicorn**
-- **SQLite3** (single file, persistent)
+- **SQLite3** (single file, persistent: `webhooks.db`)
 - **Docker**
 - **Deployed on**: Cheap VPS (DigitalOcean / Hetzner)
 
@@ -29,7 +29,7 @@ Only **receive + store**.
 
 ### **POST /webhook**
 - Accept raw JSON payload.
-- Validate HMAC or shared secret header (e.g., `X-Webhook-Secret`).
+- Validate a shared secret header (e.g., `X-Webhook-Secret`).
 - Store into SQLite.
 - Return simple JSON:  
   `{ "ok": true }`.
@@ -90,7 +90,8 @@ Just capture events reliably.
 - `Dockerfile`
 - `docker-compose.yml`
 - `.env`
-- `.venv/`
+- `requirements.txt`
+- `AGENTS.md`
 
 **Steps:**
 1. Create VPS (1 vCPU, 1GB RAM is fine).  
@@ -106,6 +107,10 @@ DATABASE_PATH=/data/webhooks.db
 5. `docker compose up -d`  
 6. Use Caddy/NGINX for HTTPS.  
 7. Provide webhook URL to clients.
+
+For local development (without Docker), create and activate a `.venv`, install `requirements.txt`, and run:
+
+- `uvicorn app.main:app --reload`
 
 ---
 

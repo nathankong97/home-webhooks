@@ -12,10 +12,9 @@ class Settings:
         if db_path_env:
             self.database_path = Path(db_path_env)
         else:
-            self.database_path = Path("data") / "codex.db"
+            self.database_path = Path("data") / "webhooks.db"
 
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     return Settings()
-
